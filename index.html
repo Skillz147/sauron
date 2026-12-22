@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Download Sauron</title>
+  <meta name="description" content="Download Sauron v1.1.0 for macOS (Universal) and Windows (64-bit)." />
+  <style>
+    :root {
+      --bg: #fafafa;
+      --surface: #ffffff;
+      --surface-subtle: #f4f4f5;
+      --border: #e4e4e7;
+      --border-strong: #d4d4d8;
+      --text: #09090b;
+      --text-secondary: #52525b;
+      --text-muted: #71717a;
+      --accent: #18181b;
+      --accent-hover: #27272a;
+      --highlight: #2563eb;
+      --highlight-soft: #eff6ff;
+      --highlight-border: #bfdbfe;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --shadow: 0 1px 2px rgba(9, 9, 11, 0.04), 0 4px 12px rgba(9, 9, 11, 0.03);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 48px 20px 64px;
+      flex: 1;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .brand p {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .version-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .version-badge:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .version-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #16a34a;
+    }
+
+    .intro {
+      margin-bottom: 28px;
+    }
+
+    .intro h2 {
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      margin-bottom: 6px;
+    }
+
+    .intro p {
+      font-size: 15px;
+      color: var(--text-secondary);
+    }
+
+    .download-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .card.recommended {
+      border-color: var(--highlight-border);
+      box-shadow: 0 0 0 1px var(--highlight-border), var(--shadow);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .platform-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .icon-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      color: var(--text);
+      flex-shrink: 0;
+    }
+
+    .card.recommended .icon-box {
+      background: var(--highlight-soft);
+      border-color: var(--highlight-border);
+      color: var(--highlight);
+    }
+
+    .platform-name {
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+
+    .platform-meta {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .rec-pill {
+      display: none;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--highlight-soft);
+      color: var(--highlight);
+      border: 1px solid var(--highlight-border);
+      white-space: nowrap;
+    }
+
+    .card.recommended .rec-pill {
+      display: inline-flex;
+    }
+
+    .file-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--text-secondary);
+      padding: 10px 12px;
+      background: var(--surface-subtle);
+      border-radius: var(--radius-sm);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .file-size {
+      color: var(--text-muted);
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      font-weight: 500;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.05s ease;
+    }
+
+    .btn:hover {
+      background: var(--surface-subtle);
+      border-color: #a1a1aa;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .card.recommended .btn {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .card.recommended .btn:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 14px;
+      color: var(--text);
+    }
+
+    .section-header svg {
+      color: var(--text-muted);
+    }
+
+    .notes-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .note-box {
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+    }
+
+    .note-box h3 {
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .note-box p {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: 1px 5px;
+      border-radius: 5px;
+      color: var(--text);
+    }
+
+    .checksum-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .checksum-row {
+      display: grid;
+      grid-template-columns: 185px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    .checksum-label {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .checksum-hash {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      color: var(--text-secondary);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .copy-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .copy-btn:hover {
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .copy-btn.copied {
+      border-color: #86efac;
+      background: #f0fdf4;
+      color: #15803d;
+    }
+
+    footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 12px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    footer a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    footer a:hover {
+      color: var(--text);
+    }
+
+    @media (max-width: 680px) {
+      .container { padding: 32px 16px 48px; }
+      header { flex-direction: column; align-items: flex-start; }
+      .download-grid, .notes-grid { grid-template-columns: 1fr; }
+      .checksum-row { grid-template-columns: 1fr auto; }
+      .checksum-label { grid-column: 1 / -1; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Sauron</h1>
+          <p>Desktop builds for macOS and Windows</p>
+        </div>
+      </div>
+      <a class="version-badge" href="https://github.com/Skillz147/sauron/releases/tag/v1.1.0" target="_blank" rel="noopener">
+        <span class="version-dot" aria-hidden="true"></span>
+        v1.1.0
+      </a>
+    </header>
+
+    <section class="intro">
+      <h2>Download Sauron</h2>
+      <p>Choose your platform below for an instant direct download.</p>
+    </section>
+
+    <section class="download-grid" aria-label="Platform downloads">
+      <article class="card" id="card-mac">
+        <div class="card-top">
+          <div class="platform-info">
+            <div class="icon-box" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="18" height="12" x="3" y="4" rx="2" ry="2"/>
+                <line x1="2" x2="22" y1="20" y2="20"/>
+              </svg>
+            </div>
+            <div>
+              <div class="platform-name">macOS</div>
+              <div class="platform-meta">Universal &middot; Apple Silicon &amp; Intel</div>
+            </div>
+          </div>
+          <span class="rec-pill">Detected</span>
+        </div>
+
+        <div class="file-row">
+          <span>sauron-darwin-universal.zip</span>
+          <span class="file-size">17.8 MB</span>
+        </div>
+
+        <a class="btn" href="https://github.com/Skillz147/sauron/releases/latest/download/sauron-darwin-universal.zip">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" x2="12" y1="15" y2="3"/>
+          </svg>
+          Download for macOS
+        </a>
+      </article>
+
+      <article class="card" id="card-win">
+        <div class="card-top">
+          <div class="platform-info">
+            <div class="icon-box" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="20" height="14" x="2" y="3" rx="2"/>
+                <line x1="8" x2="16" y1="21" y2="21"/>
+                <line x1="12" x2="12" y1="17" y2="21"/>
+              </svg>
+            </div>
+            <div>
+              <div class="platform-name">Windows</div>
+              <div class="platform-meta">64-bit &middot; Windows 10 / 11</div>
+            </div>
+          </div>
+          <span class="rec-pill">Detected</span>
+        </div>
+
+        <div class="file-row">
+          <span>sauron-windows-amd64.zip</span>
+          <span class="file-size">9.3 MB</span>
+        </div>
+
+        <a class="btn" href="https://github.com/Skillz147/sauron/releases/latest/download/sauron-windows-amd64.zip">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" x2="12" y1="15" y2="3"/>
+          </svg>
+          Download for Windows
+        </a>
+      </article>
+    </section>
+
+    <section class="section-card" aria-label="First launch instructions">
+      <div class="section-header">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/>
+          <path d="M12 8v4"/>
+          <path d="M12 16h.01"/>
+        </svg>
+        First launch (unsigned build)
+      </div>
+      <div class="notes-grid">
+        <div class="note-box">
+          <h3>macOS</h3>
+          <p>Unzip the archive, then <strong>Right-click <code>Sauron.app</code> &rarr; Open</strong> to bypass Gatekeeper. Alternatively, clear quarantine in Terminal with <code>xattr -cr Sauron.app</code>.</p>
+        </div>
+        <div class="note-box">
+          <h3>Windows</h3>
+          <p>Unzip and run <code>sauron.exe</code>. If Windows SmartScreen warns about an unrecognized app, click <strong>More info &rarr; Run anyway</strong>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" aria-label="SHA-256 checksums">
+      <div class="section-header">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="4 17 10 11 4 5"/>
+          <line x1="12" x2="20" y1="19" y2="19"/>
+        </svg>
+        SHA-256 Checksums
+      </div>
+      <div class="checksum-list">
+        <div class="checksum-row">
+          <span class="checksum-label">macOS (Universal)</span>
+          <span class="checksum-hash" title="ed6e7f0b157192a7f4f2a9c4cb70566e1155ab8cb2f0b42f265cf89282e0f87e">ed6e7f0b157192a7f4f2a9c4cb70566e1155ab8cb2f0b42f265cf89282e0f87e</span>
+          <button class="copy-btn" type="button" data-copy="ed6e7f0b157192a7f4f2a9c4cb70566e1155ab8cb2f0b42f265cf89282e0f87e">Copy</button>
+        </div>
+        <div class="checksum-row">
+          <span class="checksum-label">Windows (64-bit)</span>
+          <span class="checksum-hash" title="eee497db88e9d6670e4e9088020fcbd3ee7d900fd36e92abf14662f249deba5a">eee497db88e9d6670e4e9088020fcbd3ee7d900fd36e92abf14662f249deba5a</span>
+          <button class="copy-btn" type="button" data-copy="eee497db88e9d6670e4e9088020fcbd3ee7d900fd36e92abf14662f249deba5a">Copy</button>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>Sauron v1.1.0</span>
+      <a href="https://github.com/Skillz147/sauron/releases" target="_blank" rel="noopener">
+        All Releases on GitHub
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M15 3h6v6"/>
+          <path d="M10 14 21 3"/>
+          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+        </svg>
+      </a>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var ua = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || navigator.userAgent || "";
+      var lower = ua.toLowerCase();
+      var macCard = document.getElementById("card-mac");
+      var winCard = document.getElementById("card-win");
+      if (lower.indexOf("mac") !== -1) {
+        macCard.classList.add("recommended");
+      } else if (lower.indexOf("win") !== -1) {
+        winCard.classList.add("recommended");
+      } else {
+        macCard.classList.add("recommended");
+      }
+
+      document.querySelectorAll(".copy-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var val = btn.getAttribute("data-copy");
+          if (!val) return;
+          var done = function () {
+            btn.textContent = "Copied";
+            btn.classList.add("copied");
+            setTimeout(function () {
+              btn.textContent = "Copy";
+              btn.classList.remove("copied");
+            }, 1600);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(val).then(done).catch(done);
+          } else {
+            var ta = document.createElement("textarea");
+            ta.value = val;
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand("copy"); } catch (e) {}
+            document.body.removeChild(ta);
+            done();
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
