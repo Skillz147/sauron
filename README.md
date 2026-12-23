@@ -1,6 +1,6 @@
 # Sauron Downloads
 
-Official release downloads for **Sauron v1.1.1**.
+Official release downloads for **Sauron v1.1.2**.
 
 - **Download page:** https://skillz147.github.io/sauron/
 - **macOS (Universal — Apple Silicon & Intel, 17.9 MB):** [sauron-darwin-universal.zip](https://github.com/Skillz147/sauron/releases/latest/download/sauron-darwin-universal.zip)
@@ -8,8 +8,8 @@ Official release downloads for **Sauron v1.1.1**.
 
 ## SHA-256 Checksums
 
-- `sauron-darwin-universal.zip`: `d2fefcec392c68054797c9956f3a417776eda7bc9ab3aa47acfb4df06f1d56a3`
-- `sauron-windows-amd64.zip`: `9bb309dc1398d1168694614ca0deb75da5fe837bcd29e8a28fc5cbd2a80414af`
+- `sauron-darwin-universal.zip`: `903ab85d9c6163b2679996565a22c076596a86fb0fd4ecbefac3255cf06f22a3`
+- `sauron-windows-amd64.zip`: `dabfb479fa56caebf70ccba4ec0f440265af57c595c4eae4a1fa677421425343`
 
 ## First Launch (Unsigned Builds)
 
