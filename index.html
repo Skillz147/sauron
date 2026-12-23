@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Download Sauron</title>
-  <meta name="description" content="Download Sauron v1.1.2 for macOS (Universal) and Windows (64-bit)." />
+  <meta name="description" content="Download Sauron v1.1.2 installers for macOS (Universal .dmg) and Windows (64-bit Setup .exe)." />
   <style>
     :root {
       --bg: #fafafa;
@@ -219,6 +219,20 @@
       background: var(--surface-subtle);
       border-radius: var(--radius-sm);
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .alt-link {
+      display: block;
+      margin-top: -8px;
+      font-size: 12px;
+      color: var(--text-muted);
+      text-align: center;
+      text-decoration: none;
+    }
+
+    .alt-link:hover {
+      color: var(--text);
+      text-decoration: underline;
     }
 
     .file-size {
@@ -457,11 +471,11 @@
         </div>
 
         <div class="file-row">
-          <span>sauron-darwin-universal.zip</span>
-          <span class="file-size">17.9 MB</span>
+          <span>sauron-darwin-universal.dmg</span>
+          <span class="file-size">43.4 MB</span>
         </div>
 
-        <a class="btn" href="https://github.com/Skillz147/sauron/releases/latest/download/sauron-darwin-universal.zip">
+        <a class="btn" href="https://github.com/Skillz147/sauron/releases/latest/download/sauron-darwin-universal.dmg">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
             <polyline points="7 10 12 15 17 10"/>
@@ -469,6 +483,7 @@
           </svg>
           Download for macOS
         </a>
+        <a class="alt-link" href="https://github.com/Skillz147/sauron/releases/latest/download/sauron-darwin-universal.zip">Prefer the portable .zip? (17.9 MB)</a>
       </article>
 
       <article class="card" id="card-win">
@@ -490,11 +505,11 @@
         </div>
 
         <div class="file-row">
-          <span>sauron-windows-amd64.zip</span>
-          <span class="file-size">9.3 MB</span>
+          <span>sauron-windows-amd64-setup.exe</span>
+          <span class="file-size">7.9 MB</span>
         </div>
 
-        <a class="btn" href="https://github.com/Skillz147/sauron/releases/latest/download/sauron-windows-amd64.zip">
+        <a class="btn" href="https://github.com/Skillz147/sauron/releases/latest/download/sauron-windows-amd64-setup.exe">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
             <polyline points="7 10 12 15 17 10"/>
@@ -502,6 +517,7 @@
           </svg>
           Download for Windows
         </a>
+        <a class="alt-link" href="https://github.com/Skillz147/sauron/releases/latest/download/sauron-windows-amd64.zip">Prefer the portable .zip? (9.3 MB)</a>
       </article>
     </section>
 
@@ -517,11 +533,11 @@
       <div class="notes-grid">
         <div class="note-box">
           <h3>macOS</h3>
-          <p>Unzip the archive, then <strong>Right-click <code>Sauron.app</code> &rarr; Open</strong> to bypass Gatekeeper. Alternatively, clear quarantine in Terminal with <code>xattr -cr Sauron.app</code>.</p>
+          <p>Open the <code>.dmg</code> and drag <code>Sauron.app</code> onto <strong>Applications</strong>. Then <strong>Right-click <code>Sauron.app</code> in Applications &rarr; Open</strong> to bypass Gatekeeper, or run <code>xattr -cr /Applications/Sauron.app</code> in Terminal. Running it from Applications lets automatic in-app updates work.</p>
         </div>
         <div class="note-box">
           <h3>Windows</h3>
-          <p>Unzip and run <code>sauron.exe</code>. If Windows SmartScreen warns about an unrecognized app, click <strong>More info &rarr; Run anyway</strong>.</p>
+          <p>Run <code>sauron-windows-amd64-setup.exe</code>. If Windows SmartScreen warns about an unrecognized app, click <strong>More info &rarr; Run anyway</strong>. It installs for your user only, so automatic in-app updates work without admin prompts.</p>
         </div>
       </div>
     </section>
@@ -536,12 +552,22 @@
       </div>
       <div class="checksum-list">
         <div class="checksum-row">
-          <span class="checksum-label">macOS (Universal)</span>
+          <span class="checksum-label">macOS .dmg (Universal)</span>
+          <span class="checksum-hash" title="aa1bd2591484720ebfe6d641e0fe1de170f17973e4b5414bb605f7f149860a31">aa1bd2591484720ebfe6d641e0fe1de170f17973e4b5414bb605f7f149860a31</span>
+          <button class="copy-btn" type="button" data-copy="aa1bd2591484720ebfe6d641e0fe1de170f17973e4b5414bb605f7f149860a31">Copy</button>
+        </div>
+        <div class="checksum-row">
+          <span class="checksum-label">Windows Setup .exe (64-bit)</span>
+          <span class="checksum-hash" title="bd431a04e7a42ccc6cf7c2ee2e10dbedf14992a6927ab5f3258281fbdf3f52e6">bd431a04e7a42ccc6cf7c2ee2e10dbedf14992a6927ab5f3258281fbdf3f52e6</span>
+          <button class="copy-btn" type="button" data-copy="bd431a04e7a42ccc6cf7c2ee2e10dbedf14992a6927ab5f3258281fbdf3f52e6">Copy</button>
+        </div>
+        <div class="checksum-row">
+          <span class="checksum-label">macOS .zip (portable)</span>
           <span class="checksum-hash" title="903ab85d9c6163b2679996565a22c076596a86fb0fd4ecbefac3255cf06f22a3">903ab85d9c6163b2679996565a22c076596a86fb0fd4ecbefac3255cf06f22a3</span>
           <button class="copy-btn" type="button" data-copy="903ab85d9c6163b2679996565a22c076596a86fb0fd4ecbefac3255cf06f22a3">Copy</button>
         </div>
         <div class="checksum-row">
-          <span class="checksum-label">Windows (64-bit)</span>
+          <span class="checksum-label">Windows .zip (portable)</span>
           <span class="checksum-hash" title="dabfb479fa56caebf70ccba4ec0f440265af57c595c4eae4a1fa677421425343">dabfb479fa56caebf70ccba4ec0f440265af57c595c4eae4a1fa677421425343</span>
           <button class="copy-btn" type="button" data-copy="dabfb479fa56caebf70ccba4ec0f440265af57c595c4eae4a1fa677421425343">Copy</button>
         </div>
