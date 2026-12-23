@@ -3,7 +3,7 @@
 Official release downloads for **Sauron v1.1.2**.
 
 - **Download page:** https://skillz147.github.io/sauron/
-- **macOS installer (Universal — Apple Silicon & Intel, .dmg, 43.4 MB):** [sauron-darwin-universal.dmg](https://github.com/Skillz147/sauron/releases/latest/download/sauron-darwin-universal.dmg)
+- **macOS installer (Universal — Apple Silicon & Intel, .dmg, 20.5 MB):** [sauron-darwin-universal.dmg](https://github.com/Skillz147/sauron/releases/latest/download/sauron-darwin-universal.dmg)
 - **Windows installer (64-bit Setup .exe, 7.9 MB):** [sauron-windows-amd64-setup.exe](https://github.com/Skillz147/sauron/releases/latest/download/sauron-windows-amd64-setup.exe)
 
 Portable archives (also used by the in-app updater):
@@ -13,7 +13,7 @@ Portable archives (also used by the in-app updater):
 
 ## SHA-256 Checksums
 
-- `sauron-darwin-universal.dmg`: `aa1bd2591484720ebfe6d641e0fe1de170f17973e4b5414bb605f7f149860a31`
+- `sauron-darwin-universal.dmg`: `86086c947ee953463f0e77c47f08cbe64bd28893240a823ebfd6a18acfc6f9e0`
 - `sauron-windows-amd64-setup.exe`: `bd431a04e7a42ccc6cf7c2ee2e10dbedf14992a6927ab5f3258281fbdf3f52e6`
 - `sauron-darwin-universal.zip`: `903ab85d9c6163b2679996565a22c076596a86fb0fd4ecbefac3255cf06f22a3`
 - `sauron-windows-amd64.zip`: `dabfb479fa56caebf70ccba4ec0f440265af57c595c4eae4a1fa677421425343`
